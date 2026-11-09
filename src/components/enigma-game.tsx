@@ -1,7 +1,5 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import type { FormEvent } from "react";
 import {
   CIPHER,
   HINTS,
@@ -12,6 +10,8 @@ import {
   type CipherLetter,
   type Guesses,
 } from "@/lib/enigma";
+import type { FormEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export function EnigmaGame() {
   const [guesses, setGuesses] = useState<Guesses>({});
@@ -62,7 +62,7 @@ export function EnigmaGame() {
     setMessage(
       correct
         ? ""
-        : "🔒 Ainda existem símbolos incorretos ou não decifrados. Tente novamente!",
+        : "Ainda existem símbolos incorretos ou não decifrados. Tente novamente!",
     );
   }
 
