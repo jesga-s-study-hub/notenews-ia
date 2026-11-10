@@ -29,8 +29,6 @@ npm start
 - `src/app/layout.tsx`: layout raiz, idioma e metadados com a Metadata API.
 - `src/app/page.tsx`: página inicial como Server Component.
 - `src/app/globals.css`: visual retrô responsivo e animação de entrada.
-- `src/components/enigma-game.tsx`: jogo anterior preservado, fora da página inicial.
-- `src/lib/enigma.ts` e `src/lib/enigma.test.ts`: regras e testes do jogo anterior.
 
 A página atual é um Server Component sem JavaScript de interação, backend ou
 persistência. O cenário usa SVG local e a animação usa CSS, sem imagens, fontes
@@ -44,13 +42,13 @@ Use `npm ci` para reproduzir as dependências do lockfile.
 ```bash
 npm run lint
 npm run typecheck
-npm test
 npm run format:check
 npm run build
 ```
 
 Use `npm run format` para aplicar a formatação. O lint é executado separadamente
-do build, conforme a convenção do Next.js 16.
+do build, conforme a convenção do Next.js 16. Não há suíte de testes automatizados
+configurada para a tela atual.
 
 ## Dependências e segurança
 

@@ -42,8 +42,8 @@ site novo para facilitar meus estudos com agentes IA”.
   descrição. O documento mantém `lang="pt-BR"`.
 - Página e layout são Server Components. Não há estado, APIs, persistência ou
   dependências externas de imagens e fontes na tela atual.
-- O jogo anterior O Enigma Secreto permanece em `src/components/enigma-game.tsx`
-  e `src/lib/enigma.ts`, com seus testes, mas não é renderizado na página inicial.
+- O jogo anterior e seus testes foram removidos; o código atual contém apenas
+  a tela Em construção.
 
 ## Stack e ambiente
 
@@ -54,26 +54,23 @@ site novo para facilitar meus estudos com agentes IA”.
 - App Router, módulos ESM (`"type": "module"`) e Turbopack. `next.config.ts`
   define a raiz do Turbopack como a pasta do projeto.
 - TypeScript estrito, sem arquivos JavaScript, resolução de módulos `bundler` e
-  alias `@/*` para `src/*`. Extensões `.ts` em imports são permitidas para os testes.
+  alias `@/*` para `src/*`.
 - CSS global puro, sem Tailwind ou biblioteca de componentes.
 - ESLint 9 com configuração flat, presets de Core Web Vitals e TypeScript do
   Next.js; Prettier 3 para formatação.
 
 ## Mapa do código
 
-| Arquivo                          | Responsabilidade                                                                     |
-| -------------------------------- | ------------------------------------------------------------------------------------ |
-| `src/app/layout.tsx`             | Layout raiz, import do CSS, `lang="pt-BR"` e metadados pela Metadata API.            |
-| `src/app/page.tsx`               | Server Component da tela Em construção, com cenário SVG e rodapé.                    |
-| `src/app/globals.css`            | Visual retrô, cenário, animação de sangue e adaptações responsivas.                  |
-| `src/components/enigma-game.tsx` | Client Component com estado, eventos, formulário, dicas, foco e vitória.             |
-| `src/lib/enigma.ts`              | Mensagem, cifra, tipos, palavras, dicas e funções puras de normalização e validação. |
-| `src/lib/enigma.test.ts`         | Testes de regras com `node:test` e `node:assert/strict`.                             |
-| `next.config.ts`                 | Configuração do Next.js e raiz do Turbopack.                                         |
-| `tsconfig.json`                  | Tipagem estrita, alias e inclusão dos tipos gerados pelo Next.js.                    |
-| `eslint.config.mjs`              | Configuração de lint e arquivos ignorados.                                           |
-| `.prettierrc.json`               | Convenções de formatação.                                                            |
-| `README.md`                      | Apresentação, execução e contexto da migração.                                       |
+| Arquivo               | Responsabilidade                                                          |
+| --------------------- | ------------------------------------------------------------------------- |
+| `src/app/layout.tsx`  | Layout raiz, import do CSS, `lang="pt-BR"` e metadados pela Metadata API. |
+| `src/app/page.tsx`    | Server Component da tela Em construção, com cenário SVG e rodapé.         |
+| `src/app/globals.css` | Visual retrô, cenário, animação de sangue e adaptações responsivas.       |
+| `next.config.ts`      | Configuração do Next.js e raiz do Turbopack.                              |
+| `tsconfig.json`       | Tipagem estrita, alias e inclusão dos tipos gerados pelo Next.js.         |
+| `eslint.config.mjs`   | Configuração de lint e arquivos ignorados.                                |
+| `.prettierrc.json`    | Convenções de formatação.                                                 |
+| `README.md`           | Apresentação, execução e contexto da migração.                            |
 
 ## Regras e cuidados ao alterar
 
@@ -95,10 +92,6 @@ site novo para facilitar meus estudos com agentes IA”.
   Os quatro primeiros segmentos permanecem acesos e os demais ficam apagados.
   Com `prefers-reduced-motion: reduce`, ambas as animações param e os cinco
   primeiros segmentos ficam acesos, sem pane.
-- O jogo anterior e suas regras puras estão preservados como código legado.
-  Não os apague ou altere sem necessidade para a tarefa.
-- O CSS atual atende à tela Em construção; o jogo legado não conserva seus
-  estilos de interface. Recolocá-lo em uma rota exige revisar também o CSS.
 - Não edite artefatos gerados como `.next/`, `node_modules/`, `next-env.d.ts` ou
   `tsconfig.tsbuildinfo`. Não sobrescreva alterações preexistentes.
 
@@ -112,16 +105,15 @@ npm run dev
 
 O servidor local usa normalmente `http://localhost:3000`.
 
-| Comando                | Finalidade                                                                        |
-| ---------------------- | --------------------------------------------------------------------------------- |
-| `npm run dev`          | Executar Next.js em desenvolvimento.                                              |
-| `npm run build`        | Gerar o build de produção.                                                        |
-| `npm start`            | Servir um build de produção já gerado.                                            |
-| `npm run lint`         | Executar ESLint com zero avisos permitidos.                                       |
-| `npm run typecheck`    | Gerar tipos de rotas com `next typegen` e executar `tsc --noEmit`.                |
-| `npm test`             | Executar `src/lib/enigma.test.ts` com o runner nativo do Node e remoção de tipos. |
-| `npm run format:check` | Verificar formatação com Prettier.                                                |
-| `npm run format`       | Aplicar Prettier ao projeto inteiro; revise o diff para evitar mudanças alheias.  |
+| Comando                | Finalidade                                                                       |
+| ---------------------- | -------------------------------------------------------------------------------- |
+| `npm run dev`          | Executar Next.js em desenvolvimento.                                             |
+| `npm run build`        | Gerar o build de produção.                                                       |
+| `npm start`            | Servir um build de produção já gerado.                                           |
+| `npm run lint`         | Executar ESLint com zero avisos permitidos.                                      |
+| `npm run typecheck`    | Gerar tipos de rotas com `next typegen` e executar `tsc --noEmit`.               |
+| `npm run format:check` | Verificar formatação com Prettier.                                               |
+| `npm run format`       | Aplicar Prettier ao projeto inteiro; revise o diff para evitar mudanças alheias. |
 
 ## Validação
 
@@ -131,27 +123,17 @@ completa disponível é:
 ```bash
 npm run lint
 npm run typecheck
-npm test
 npm run format:check
 npm run build
 ```
 
-O lint é separado do build. Os três testes atuais são do jogo legado; não validam
-a tela Em construção nem sua animação. Cobrem correspondência entre cifra
-e mensagem, unicidade dos símbolos, número de palavras, dica de contagem,
-validação da solução e normalização de entradas. O script de teste aponta para
-um arquivo específico; ajuste-o se adicionar novos arquivos de teste.
-
+O lint é separado do build. Não há suíte de testes automatizados nem script
+`test` configurados após a remoção do jogo legado.
 Não há suíte de interface ou testes end-to-end configurados. Ao alterar a tela,
 valide também no navegador: animação na entrada e retirada, viewport pequena,
 legibilidade e preferência de movimento reduzido. Para mudanças apenas de
 documentação, confira conteúdo, referências, diff e formatação dos arquivos
 alterados; não é necessário criar testes de código.
-
-Na implementação da tela Em construção, lint, typecheck, os três testes,
-formatação e build passaram. A revisão visual em navegador ficou pendente por
-falta de navegador disponível naquele ambiente. Esse registro é histórico;
-execute novamente as verificações pertinentes às próximas alterações.
 
 O README registra alertas de dependências encontrados na migração. Esse registro
 é histórico, não uma auditoria atual. Se a tarefa envolver dependências ou

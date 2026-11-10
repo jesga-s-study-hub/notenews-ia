@@ -13,8 +13,7 @@
     "lint": "eslint . --max-warnings=0",
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "test": "node --experimental-strip-types --test --experimental-test-isolation=none src/lib/enigma.test.ts"
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "next": "16.2.12",

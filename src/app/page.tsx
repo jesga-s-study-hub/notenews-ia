@@ -80,7 +80,7 @@ export default function HomePage() {
           <span className="star star-three">✦</span>
           <HauntedLandscape />
         </div>
-        <div className="construction-copy">
+        <div>
           <p className="chapter">Uma nova fase está sendo criada</p>
           <h1 id="construction-title">
             Em
