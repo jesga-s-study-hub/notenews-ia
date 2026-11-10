@@ -19,35 +19,31 @@ histórica como evidência de comportamento ou resultados de verificações.
 
 ## Produto e escopo atual
 
-**O Enigma Secreto** é um projeto de estudos do curso Dev IA, migrado de HTML
-para Next.js. Apesar do nome do repositório, o código atual implementa um jogo de
-substituição de símbolos por letras; não há funcionalidades de notícias ou
-integração com modelos de IA.
+A página `/` é uma tela **Em construção**, preparando um novo site para estudos
+com agentes IA. A frase principal é “Estamos nesse exato momento construindo um
+site novo para facilitar meus estudos com agentes IA”.
 
-- A única página implementada é `/`, com título, instruções, jogo e crédito
-  “Feito por Jesga <3”. Interface e metadados estão em português brasileiro.
-- A mensagem fixa é `DESCRIPTOGRAFOU PORQUE HEIN`, dividida em três palavras.
-- O alfabeto de apoio exibe os 16 símbolos usados na mensagem e suas letras
-  correspondentes, ordenadas alfabeticamente.
-- Cada ocorrência de um símbolo tem um campo de resposta abaixo dele. Respostas
-  são compartilhadas por letra: editar uma ocorrência atualiza todas as iguais.
-- A entrada aceita uma única letra de `A` a `Z`, convertida para maiúscula;
-  números, pontuação e caracteres acentuados são removidos, sem transliteração.
-- Ao preencher uma letra válida, o foco segue para o próximo campo cuja letra
-  ainda esteja vazia, voltando ao início da mensagem quando necessário.
-- “Decifrar mensagem” valida a solução no envio do formulário. Respostas
-  incompletas ou incorretas exibem uma mensagem de tentativa; acertar exibe
-  “Missão cumprida!”. Não há conclusão automática ao preencher o último campo.
-- Editar uma resposta limpa o aviso anterior e o estado de vitória.
-- “Dica” avança por cinco dicas, mostrando apenas a atual e permanecendo na
-  última quando a sequência termina. As dicas cobrem a primeira palavra, a
-  quantidade de palavras, a última palavra e os símbolos de H e O.
-- “Limpar” apaga respostas, dicas, aviso e vitória.
-- Todo o estado vive em memória no navegador. Recarregar reinicia a partida.
-  Não há backend próprio, API, autenticação, banco de dados, armazenamento local
-  ou variáveis de ambiente necessárias para o funcionamento atual.
-- A solução e a validação são entregues ao cliente. O jogo é educativo e não
-  oferece proteção contra inspeção da resposta pelo navegador.
+- Visual sombrio inspirado em jogos retrô: preto, roxo, textura de scanlines,
+  cenário vetorial em pixel art com lua, ruínas e caveira.
+- Cabeçalho com assinatura “jesga” e “Construindo um novo mundo”; conteúdo
+  centralizado com título “Em construção”, frase principal e aviso “A próxima
+  aventura começa em breve.”. O crédito “Feito por Jesga <3” no rodapé é um
+  link para `https://www.jessicamarquesdev.com.br/`, aberto na mesma aba,
+  com sublinhado e foco visível para navegação por teclado.
+- A barra segmentada é decorativa: os quatro primeiros segmentos ficam acesos
+  e o quinto pisca. Panes periódicas de deslocamento e brilho afetam a barra,
+  que depois volta ao normal. Não representa progresso real nem carregamento de dados. Não há botões
+  na página atual.
+- Ao carregar, uma camada decorativa de sangue pixelado desce até metade da
+  altura da tela, permanece por alguns segundos e sobe até desaparecer.
+  A sequência CSS dura seis segundos, acontece uma vez por carregamento e é
+  desativada com `prefers-reduced-motion: reduce`.
+- Os metadados usam o título `Em construção | Jesga` e a frase principal como
+  descrição. O documento mantém `lang="pt-BR"`.
+- Página e layout são Server Components. Não há estado, APIs, persistência ou
+  dependências externas de imagens e fontes na tela atual.
+- O jogo anterior O Enigma Secreto permanece em `src/components/enigma-game.tsx`
+  e `src/lib/enigma.ts`, com seus testes, mas não é renderizado na página inicial.
 
 ## Stack e ambiente
 
@@ -68,8 +64,8 @@ integração com modelos de IA.
 | Arquivo                          | Responsabilidade                                                                     |
 | -------------------------------- | ------------------------------------------------------------------------------------ |
 | `src/app/layout.tsx`             | Layout raiz, import do CSS, `lang="pt-BR"` e metadados pela Metadata API.            |
-| `src/app/page.tsx`               | Server Component da página inicial; compõe cabeçalho, jogo e rodapé.                 |
-| `src/app/globals.css`            | Tokens de cor, layout, campos, botões, foco e adaptações para telas pequenas.        |
+| `src/app/page.tsx`               | Server Component da tela Em construção, com cenário SVG e rodapé.                    |
+| `src/app/globals.css`            | Visual retrô, cenário, animação de sangue e adaptações responsivas.                  |
 | `src/components/enigma-game.tsx` | Client Component com estado, eventos, formulário, dicas, foco e vitória.             |
 | `src/lib/enigma.ts`              | Mensagem, cifra, tipos, palavras, dicas e funções puras de normalização e validação. |
 | `src/lib/enigma.test.ts`         | Testes de regras com `node:test` e `node:assert/strict`.                             |
@@ -81,31 +77,30 @@ integração com modelos de IA.
 
 ## Regras e cuidados ao alterar
 
-- Preserve a página e o layout como Server Components; mantenha estado, hooks e
-  acesso ao navegador na fronteira `"use client"` do jogo.
-- Mantenha regras puras em `src/lib/enigma.ts`, sem dependências de React ou DOM.
-- `CipherLetter` deriva das chaves de `CIPHER`; `Guesses` é um mapa parcial dessas
-  letras para respostas. Não substitua esse estado por respostas independentes
-  por posição, pois isso quebraria a sincronização dos símbolos repetidos.
-- `LETTERS` deriva das chaves ordenadas de `CIPHER`; `WORDS` deriva de `SECRET`.
-  `isSolved` exige uma resposta correta para **todas** as letras de `CIPHER`.
-- Ao trocar a mensagem, ajuste a cifra para cobrir exatamente as letras usadas,
-  mantenha símbolos únicos e revise dicas e testes. O cast usado na construção
-  de `WORDS` não valida essa correspondência em tempo de execução.
-- Preserve nomes acessíveis dos campos, agrupamentos por palavra, formulário
-  semântico e regiões `role="status"` para dicas e mensagens.
-- Na vitória, o painel recebe foco e rolagem; a rolagem respeita
-  `prefers-reduced-motion`. Preserve também os estilos de `:focus-visible`.
-- Os símbolos usam o seletor Unicode `\uFE0E` e `font-variant-emoji: text` para
-  favorecer apresentação textual. Evite remover isso inadvertidamente.
-- Preserve a identidade visual atual: fundo preto, textos brancos e destaque
-  roxo via variáveis CSS. O breakpoint de `500px` e os ajustes para palavras
-  longas precisam ser considerados ao alterar o tabuleiro ou a frase.
-- Siga o estilo existente: componentes funcionais, imports de tipos explícitos,
-  nomes em inglês no código e textos de interface em português.
+- Preserve página e layout como Server Components enquanto não houver interação
+  que exija estado ou acesso ao navegador.
+- Mantenha textos de interface em português e nomes de código em inglês.
+- Preserve a responsividade, o contraste e o suporte a movimento reduzido.
+- A animação de sangue é decorativa, tem `aria-hidden` e não bloqueia cliques.
+  Preserve o limite de metade da viewport e a execução única por carregamento.
+- `BLOOD_EDGE` define o contorno pixelado em SVG; `.blood-intro` ocupa `50svh`.
+  O keyframe `blood-bath` desce entre 0% e 22%, permanece até 65% e recolhe
+  até 100%, terminando com `visibility: hidden`. Não adicione repetição contínua.
+- `HauntedLandscape` é um componente local de `src/app/page.tsx`; o cenário,
+  a lua, as estrelas e o sangue são decorativos e ficam fora da árvore acessível.
+- Preserve a paleta das variáveis CSS, a tipografia local Courier e o breakpoint
+  de `500px`. As scanlines usam `body::after` sem interceptar eventos de ponteiro.
+- A barra usa apenas CSS: `loading-blink` alterna a cor do quinto segmento a
+  cada 0,6 segundo, e `loading-glitch` aplica panes em um ciclo de 9,6 segundos.
+  Os quatro primeiros segmentos permanecem acesos e os demais ficam apagados.
+  Com `prefers-reduced-motion: reduce`, ambas as animações param e os cinco
+  primeiros segmentos ficam acesos, sem pane.
+- O jogo anterior e suas regras puras estão preservados como código legado.
+  Não os apague ou altere sem necessidade para a tarefa.
+- O CSS atual atende à tela Em construção; o jogo legado não conserva seus
+  estilos de interface. Recolocá-lo em uma rota exige revisar também o CSS.
 - Não edite artefatos gerados como `.next/`, `node_modules/`, `next-env.d.ts` ou
-  `tsconfig.tsbuildinfo`. Altere dependências e lockfile apenas quando necessário
-  para a tarefa. Não sobrescreva alterações preexistentes da desenvolvedora.
+  `tsconfig.tsbuildinfo`. Não sobrescreva alterações preexistentes.
 
 ## Comandos
 
@@ -141,16 +136,22 @@ npm run format:check
 npm run build
 ```
 
-O lint é separado do build. Os testes atuais cobrem correspondência entre cifra
+O lint é separado do build. Os três testes atuais são do jogo legado; não validam
+a tela Em construção nem sua animação. Cobrem correspondência entre cifra
 e mensagem, unicidade dos símbolos, número de palavras, dica de contagem,
 validação da solução e normalização de entradas. O script de teste aponta para
 um arquivo específico; ajuste-o se adicionar novos arquivos de teste.
 
-Não há suíte de interface ou testes end-to-end configurados. Ao alterar interação
-ou layout, valide também no navegador: sincronização das letras, avanço de foco,
-envio por teclado, erro e vitória, limite de dicas, limpeza e telas pequenas.
-Para mudanças apenas de documentação, confira conteúdo, referências, diff e
-formatação dos arquivos alterados; não é necessário criar testes de código.
+Não há suíte de interface ou testes end-to-end configurados. Ao alterar a tela,
+valide também no navegador: animação na entrada e retirada, viewport pequena,
+legibilidade e preferência de movimento reduzido. Para mudanças apenas de
+documentação, confira conteúdo, referências, diff e formatação dos arquivos
+alterados; não é necessário criar testes de código.
+
+Na implementação da tela Em construção, lint, typecheck, os três testes,
+formatação e build passaram. A revisão visual em navegador ficou pendente por
+falta de navegador disponível naquele ambiente. Esse registro é histórico;
+execute novamente as verificações pertinentes às próximas alterações.
 
 O README registra alertas de dependências encontrados na migração. Esse registro
 é histórico, não uma auditoria atual. Se a tarefa envolver dependências ou

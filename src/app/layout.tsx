@@ -3,9 +3,9 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "O Enigma Secreto",
+  title: "Em construção | Jesga",
   description:
-    "Use o alfabeto secreto para decifrar os símbolos e descobrir a mensagem misteriosa.",
+    "Estamos nesse exato momento construindo um site novo para facilitar meus estudos com agentes IA",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

@@ -1,7 +1,12 @@
-# O Enigma Secreto — notenews-ia
+# Jesga — Em construção
 
-Projeto de estudos do curso Dev IA: jogo de substituição de símbolos por letras,
-migrado do HTML original para **Next.js 16.2.12**, React 19 e TypeScript.
+Página temporária do novo site de estudos com agentes IA, feita com
+**Next.js 16.2.12**, React 19 e TypeScript.
+
+O visual se inspira em jogos retrô sombrios, com cenário em pixel art, tons de
+roxo e textura de monitor antigo. Ao carregar, sangue pixelado desce até metade
+da tela, permanece por alguns segundos e se recolhe. A animação dura seis segundos
+e respeita a preferência de movimento reduzido.
 
 ## Executar localmente
 
@@ -23,22 +28,16 @@ npm start
 
 - `src/app/layout.tsx`: layout raiz, idioma e metadados com a Metadata API.
 - `src/app/page.tsx`: página inicial como Server Component.
-- `src/app/globals.css`: fundo preto, textos brancos, destaques roxos e layout responsivo.
-- `src/components/enigma-game.tsx`: fronteira `"use client"` para estado, eventos e foco.
-- `src/lib/enigma.ts`: alfabeto tipado, dicas, normalização e validação da solução.
-- `src/lib/enigma.test.ts`: testes das regras com o runner nativo do Node.js.
+- `src/app/globals.css`: visual retrô responsivo e animação de entrada.
+- `src/components/enigma-game.tsx`: jogo anterior preservado, fora da página inicial.
+- `src/lib/enigma.ts` e `src/lib/enigma.test.ts`: regras e testes do jogo anterior.
 
-O projeto usa App Router, TypeScript estrito, imports com `@/*`, configuração flat
-do ESLint com Core Web Vitals e TypeScript, e Prettier. Turbopack é o bundler
-padrão do Next.js 16. O lockfile fixa as dependências instaladas; use `npm ci`
-para reproduzi-las. O Next.js e seu preset ESLint estão fixados em 16.2.12.
+A página atual é um Server Component sem JavaScript de interação, backend ou
+persistência. O cenário usa SVG local e a animação usa CSS, sem imagens, fontes
+remotas ou novas dependências.
 
-O jogo continua inteiramente local, sem backend ou persistência: recarregar a
-página reinicia a partida. A frase e a validação estão no cliente, como no projeto
-original. A mensagem atual é "descriptografou porque hein".
-O alfabeto de apoio mostra cada símbolo usado na mensagem com sua letra
-correspondente logo abaixo. As letras são preenchidas diretamente na mensagem
-cifrada, abaixo de cada símbolo; símbolos repetidos são atualizados juntos.
+O projeto usa App Router, TypeScript estrito, imports com `@/*`, ESLint e Prettier.
+Use `npm ci` para reproduzir as dependências do lockfile.
 
 ## Verificações
 
