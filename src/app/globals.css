@@ -220,17 +220,24 @@ h1 > span:first-of-type {
 }
 
 .loading-indicator > span:nth-child(5) {
+  position: relative;
+}
+
+.loading-indicator > span:nth-child(5)::after {
+  position: absolute;
+  inset: 0;
   background: #a879c0;
   animation: loading-blink 1.2s step-end infinite;
+  content: "";
 }
 
 @keyframes loading-blink {
   0%,
   100% {
-    background: #a879c0;
+    opacity: 1;
   }
   50% {
-    background: #261a30;
+    opacity: 0;
   }
 }
 
@@ -365,7 +372,7 @@ h1 > span:first-of-type {
 
 @media (prefers-reduced-motion: reduce) {
   .loading-indicator,
-  .loading-indicator > span:nth-child(5) {
+  .loading-indicator > span:nth-child(5)::after {
     animation: none;
   }
 

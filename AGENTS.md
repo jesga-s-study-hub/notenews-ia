@@ -87,8 +87,9 @@ site novo para facilitar meus estudos com agentes IA”.
   a lua, as estrelas e o sangue são decorativos e ficam fora da árvore acessível.
 - Preserve a paleta das variáveis CSS, a tipografia local Courier e o breakpoint
   de `500px`. As scanlines usam `body::after` sem interceptar eventos de ponteiro.
-- A barra usa apenas CSS: `loading-blink` alterna a cor do quinto segmento a
-  cada 0,6 segundo, e `loading-glitch` aplica panes em um ciclo de 9,6 segundos.
+- A barra usa apenas CSS: `loading-blink` alterna a opacidade de uma camada
+  no pseudo-elemento `::after` do quinto segmento a cada 0,6 segundo, evitando
+  animar a cor de fundo. `loading-glitch` aplica panes em um ciclo de 9,6 segundos.
   Os quatro primeiros segmentos permanecem acesos e os demais ficam apagados.
   Com `prefers-reduced-motion: reduce`, ambas as animações param e os cinco
   primeiros segmentos ficam acesos, sem pane.
