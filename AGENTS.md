@@ -14,6 +14,8 @@ histórica como evidência de comportamento ou resultados de verificações.
   extras sem autorização.
 - Priorize código limpo, legível, tipado e sustentável. Respeite as convenções
   existentes e seja rigoroso em revisões.
+- Ao configurar ferramentas, siga a documentação oficial da versão instalada.
+  Confira as versões com `npm ls` e valide as opções na CLI local quando aplicável.
 - Informe o que mudou, como foi validado e eventuais limitações. Nunca invente
   resultados de testes ou verificações.
 
@@ -57,7 +59,8 @@ site novo para facilitar meus estudos com agentes IA”.
   alias `@/*` para `src/*`.
 - CSS global puro, sem Tailwind ou biblioteca de componentes.
 - ESLint 9 com configuração flat, presets de Core Web Vitals e TypeScript do
-  Next.js; Prettier 3 para formatação.
+  Next.js; Prettier 3 para formatação e `eslint-config-prettier` para evitar
+  conflitos entre as regras do ESLint e a formatação.
 
 ## Mapa do código
 
@@ -105,6 +108,12 @@ npm run dev
 ```
 
 O servidor local usa normalmente `http://localhost:3000`.
+
+O script `prepare` instala os hooks do Husky durante o `npm ci`. Antes de cada
+commit, `.husky/pre-commit` executa o lint-staged conforme o `package.json`.
+Somente arquivos em stage são verificados, sem correções automáticas. O ESLint
+exige zero avisos em JavaScript e TypeScript e o Prettier verifica a formatação
+dos formatos reconhecidos, respeitando o `.prettierignore`.
 
 | Comando                | Finalidade                                                                       |
 | ---------------------- | -------------------------------------------------------------------------------- |
