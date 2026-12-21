@@ -103,6 +103,9 @@ Em pull requests, `.github/workflows/quality.yml` executa `npm run lint` e
 `npm run format:check` em paralelo no GitHub Actions. Cada job usa o Node.js
 do `.nvmrc` e instala as dependências com `npm ci` e `HUSKY=0`.
 
+O `vercel.json` permite deploys automáticos via Git somente na `main`.
+Mantenha essa configuração nas branches para evitar previews da Vercel.
+
 ## Comandos
 
 ```bash
