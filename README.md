@@ -43,12 +43,16 @@ Use `npm ci` para reproduzir as dependências do lockfile.
 npm run lint
 npm run typecheck
 npm run format:check
-npm run build
+npm test
 ```
 
 Use `npm run format` para aplicar a formatação. O lint é executado separadamente
-do build, conforme a convenção do Next.js 16. Não há suíte de testes automatizados
-configurada para a tela atual.
+do build, conforme a convenção do Next.js 16.
+
+O `npm test` gera o build de produção e roda o Vitest uma vez. A suíte inicia
+o Next.js em uma porta livre de `127.0.0.1`, verifica o status 200 e a mensagem
+“Construindo um novo mundo” no cabeçalho da home e espera 404 para uma rota
+inexistente. O servidor é encerrado mesmo se um teste falhar.
 
 ## Dependências e segurança
 
