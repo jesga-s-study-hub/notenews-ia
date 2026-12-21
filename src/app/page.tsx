@@ -66,7 +66,7 @@ export default function HomePage() {
         </span>
         <span className="development-status">
           <span />
-          Construindo outro mundo
+          Construindo um novo mundo
         </span>
       </header>
       <section
