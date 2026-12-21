@@ -99,6 +99,13 @@ site novo para facilitar meus estudos com agentes IA”.
 - Não edite artefatos gerados como `.next/`, `node_modules/`, `next-env.d.ts` ou
   `tsconfig.tsbuildinfo`. Não sobrescreva alterações preexistentes.
 
+Em pull requests, `.github/workflows/quality.yml` executa `npm run lint` e
+`npm run format:check` em paralelo no GitHub Actions. Cada job usa o Node.js
+do `.nvmrc` e instala as dependências com `npm ci` e `HUSKY=0`.
+
+O `vercel.json` permite deploys automáticos via Git somente na `main`.
+Mantenha essa configuração nas branches para evitar previews da Vercel.
+
 ## Comandos
 
 ```bash
