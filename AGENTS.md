@@ -99,8 +99,8 @@ site novo para facilitar meus estudos com agentes IA”.
 - Não edite artefatos gerados como `.next/`, `node_modules/`, `next-env.d.ts` ou
   `tsconfig.tsbuildinfo`. Não sobrescreva alterações preexistentes.
 
-Em pull requests, `.github/workflows/quality.yml` executa `npm run lint` e
-`npm run format:check` em paralelo no GitHub Actions. Cada job usa o Node.js
+Em pull requests, `.github/workflows/quality.yml` executa `npm run lint`,
+`npm run format:check` e `npm run test` em paralelo no GitHub Actions. Cada job usa o Node.js
 do `.nvmrc` e instala as dependências com `npm ci` e `HUSKY=0`.
 
 O `vercel.json` permite deploys automáticos via Git somente na `main`.
@@ -126,6 +126,7 @@ dos formatos reconhecidos, respeitando o `.prettierignore`.
 | ---------------------- | -------------------------------------------------------------------------------- |
 | `npm run dev`          | Executar Next.js em desenvolvimento.                                             |
 | `npm run build`        | Gerar o build de produção.                                                       |
+| `npm test`             | Gerar o build e rodar os testes HTTP do Vitest.                                  |
 | `npm start`            | Servir um build de produção já gerado.                                           |
 | `npm run lint`         | Executar ESLint com zero avisos permitidos.                                      |
 | `npm run typecheck`    | Gerar tipos de rotas com `next typegen` e executar `tsc --noEmit`.               |
@@ -141,12 +142,14 @@ completa disponível é:
 npm run lint
 npm run typecheck
 npm run format:check
-npm run build
+npm test
 ```
 
-O lint é separado do build. Não há suíte de testes automatizados nem script
-`test` configurados após a remoção do jogo legado.
-Não há suíte de interface ou testes end-to-end configurados. Ao alterar a tela,
+O lint é separado do build. O `npm test` executa o build e o Vitest 5.
+Em `tests/routes.test.ts`, a suíte inicia o Next.js em uma porta local dinâmica,
+valida o status 200 e a mensagem do cabeçalho de `/` e o 404 de uma rota
+inexistente. O `afterAll` encerra o servidor e a aplicação mesmo em caso de falha.
+Não há suíte de navegador. Ao alterar a tela,
 valide também no navegador: animação na entrada e retirada, viewport pequena,
 legibilidade e preferência de movimento reduzido. Para mudanças apenas de
 documentação, confira conteúdo, referências, diff e formatação dos arquivos
